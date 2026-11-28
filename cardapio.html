@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardápio | Brasa Bun Burger Co.</title>
+<style>
+:root{--ember:#ff6a1f;--mustard:#ffb81c;--cream:#fff4e0;--char:#1c1410;--char2:#2a1d16}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--char);color:var(--cream);line-height:1.5}
+.display{font-family:"Arial Black","Segoe UI Black",Impact,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:rgba(28,20,16,.96);border-bottom:1px solid #3a2a20}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--cream)}
+.brand svg{width:40px;height:40px}
+.brand span{font-size:19px}
+.brand b{color:var(--ember)}
+.back{font-size:14px;color:var(--mustard);text-decoration:none;font-weight:700}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px}
+.tabs button{flex:none;background:var(--char2);color:var(--cream);border:1px solid #4a3426;padding:8px 18px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
+.tabs button.on{background:var(--ember);border-color:var(--ember);color:#fff}
+.intro{padding:34px 0 6px}
+.intro h1{font-size:clamp(34px,6vw,54px);line-height:1.05}
+.intro h1 em{font-style:normal;color:var(--ember)}
+.intro p{color:#cdb99f;margin-top:8px}
+.cat{padding:30px 0 10px}
+.cat[hidden]{display:none}
+.cat h2{font-size:28px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
+.item{background:var(--char2);border:1px solid #3a2a20;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.pic{position:relative;aspect-ratio:1/.9;background:radial-gradient(circle at 50% 45%,#5a3320 0,#2a1d16 75%)}
+.pic svg{width:100%;height:100%;display:block;padding:8px}
+.badge{position:absolute;top:12px;left:12px;z-index:1;background:var(--mustard);color:var(--char);font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}
+.info{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.info h3{font-size:20px}
+.info p{color:#cdb99f;font-size:14px;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px}
+.pr{color:var(--mustard);font-weight:800;font-size:20px}
+.tag{font-size:12px;color:#e6d3b8;border:1px solid #4a3426;border-radius:999px;padding:2px 10px}
+footer{margin-top:40px;padding:28px 0;text-align:center;color:#a8937a;font-size:13px;border-top:1px solid #3a2a20}
+footer a{color:var(--mustard);font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="logo" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="30" fill="#ff6a1f"/>
+<path d="M32 2 C36 7 38 9 35.5 12 C34.5 10.5 33 10.5 32 9 C31 10.5 29.5 10.5 28.5 12 C26 9 28 7 32 2Z" fill="#fff4e0"/>
+<path d="M12 34 C12 20 22 12 32 12 C42 12 52 20 52 34 Z" fill="#ffb81c"/>
+<ellipse cx="25" cy="22" rx="2.4" ry="1.2" fill="#fff4e0"/>
+<ellipse cx="33" cy="19" rx="2.4" ry="1.2" fill="#fff4e0"/>
+<ellipse cx="41" cy="23" rx="2.4" ry="1.2" fill="#fff4e0"/>
+<ellipse cx="31" cy="28" rx="2.4" ry="1.2" fill="#fff4e0"/>
+<rect x="10" y="37" width="44" height="7" rx="3.5" fill="#3b2314"/>
+<rect x="12" y="47" width="40" height="8" rx="4" fill="#ffb81c"/>
+</symbol>
+</defs>
+</svg>
+
+<header>
+<div class="wrap">
+<div class="bar">
+<a class="brand" href="index.html"><svg aria-hidden="true"><use href="#logo"/></svg><span class="display">Brasa<b>Bun</b></span></a>
+<a class="back" href="index.html">← Voltar à loja</a>
+</div>
+<div class="tabs" id="tabs">
+<button class="on" data-f="all">Todos</button>
+<button data-f="burgers">Burgers</button>
+<button data-f="porcoes">Porções</button>
+<button data-f="bebidas">Bebidas</button>
+<button data-f="sobremesas">Sobremesas</button>
+</div>
+</div>
+</header>
+
+<main class="wrap">
+<div class="intro">
+<h1 class="display">Nosso <em>cardápio</em></h1>
+<p>Todos os burgers saem com pão brioche e blend grelhado na hora. Valores em reais.</p>
+</div>
+<div id="menu"></div>
+</main>
+
+<footer>
+<div class="wrap">Brasa Bun Burger Co. é uma loja totalmente fictícia. Itens e preços são exemplos. · <a href="index.html">Voltar ao início</a></div>
+</footer>
+
+<script>
+let uid=0;
+const lg=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const svg=(inner,defs)=>`<svg viewBox="0 0 240 236" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>${defs||''}</defs>${inner}</svg>`;
+
+/* ---------- Burger montado por camadas ---------- */
+const HEIGHTS={bunTop:58,lettuce:14,tomato:12,onion:8,cheese:10,patty:22,bacon:12,chicken:26,veg:22,sauce:6,bunBottom:26};
+const SEEDS=[[70,22,-30],[100,14,10],[135,14,-10],[165,22,30],[85,36,20],[120,30,0],[155,38,-20],[105,46,10],[135,48,-15]];
+const DRAW={
+ bunTop:(y,p)=>`<path d="M20 ${y+58} C20 ${y+10} 60 ${y} 120 ${y} C180 ${y} 220 ${y+10} 220 ${y+58} Z" fill="url(#${p}b)"/>`
+  +`<ellipse cx="82" cy="${y+22}" rx="30" ry="7" fill="#fff" opacity=".22" transform="rotate(-18 82 ${y+22})"/>`
+  +SEEDS.map(s=>`<ellipse cx="${s[0]}" cy="${y+s[1]}" rx="5" ry="2.6" fill="#fff4e0" transform="rotate(${s[2]} ${s[0]} ${y+s[1]})"/>`).join(''),
+ lettuce:(y,p)=>`<path d="M10 ${y+2} ${'q12 16 24 0 '.repeat(9)}V${y-2} H10 Z" fill="#5fb832" stroke="#3f8f1f" stroke-width="1.5" stroke-linejoin="round"/>`,
+ tomato:(y,p)=>`<rect x="28" y="${y}" width="184" height="12" rx="6" fill="#e23b2e"/><rect x="40" y="${y+3}" width="150" height="3" rx="1.5" fill="#ff8a7a" opacity=".6"/>`,
+ onion:(y,p)=>`<rect x="34" y="${y}" width="172" height="8" rx="4" fill="#efd9f5" stroke="#c9a6d6"/>`,
+ cheese:(y,p)=>`<path d="M26 ${y} H214 V${y+8} L198 ${y+8} L192 ${y+22} Q189 ${y+27} 186 ${y+22} L182 ${y+8} H104 L100 ${y+16} Q97 ${y+20} 94 ${y+16} L90 ${y+8} H26 Z" fill="url(#${p}c)"/>`,
+ patty:(y,p)=>`<rect x="16" y="${y}" width="208" height="22" rx="11" fill="url(#${p}p)"/>`
+  +`<path d="M52 ${y+5} l8 12 M92 ${y+5} l8 12 M132 ${y+5} l8 12 M172 ${y+5} l8 12" stroke="#1f0f08" stroke-width="3" stroke-linecap="round" opacity=".5"/>`
+  +`<rect x="30" y="${y+3}" width="90" height="3" rx="1.5" fill="#fff" opacity=".12"/>`,
+ bacon:(y,p)=>`<path d="M20 ${y+6} q10 -9 20 0 ${'t20 0 '.repeat(9)}" fill="none" stroke="#b3392a" stroke-width="10" stroke-linecap="round"/>`
+  +`<path d="M20 ${y+6} q10 -9 20 0 ${'t20 0 '.repeat(9)}" fill="none" stroke="#e9806b" stroke-width="3" stroke-linecap="round"/>`,
+ chicken:(y,p)=>`<rect x="14" y="${y}" width="212" height="26" rx="13" fill="url(#${p}k)"/>`
+  +[[40,8],[70,16],[100,7],[130,17],[160,8],[190,15],[55,19],[145,5],[205,12]].map(d=>`<circle cx="${d[0]}" cy="${y+d[1]}" r="2.2" fill="#8f5712" opacity=".55"/>`).join(''),
+ veg:(y,p)=>`<rect x="16" y="${y}" width="208" height="22" rx="11" fill="url(#${p}v)"/>`
+  +[[40,7],[62,14],[85,6],[108,15],[130,7],[152,14],[175,6],[198,13]].map((d,i)=>`<circle cx="${d[0]}" cy="${y+d[1]}" r="2.6" fill="${['#6fa83a','#e0782b','#c9b27a'][i%3]}"/>`).join(''),
+ sauce:(y,p)=>`<path d="M30 ${y+3} q15 7 30 0 ${'t30 0 '.repeat(5)}" fill="none" stroke="#fff0c9" stroke-width="5" stroke-linecap="round"/>`,
+ bunBottom:(y,p)=>`<path d="M20 ${y} H220 V${y+14} Q220 ${y+26} 200 ${y+26} H40 Q20 ${y+26} 20 ${y+14} Z" fill="url(#${p}d)"/>`
+};
+function burger(layers){
+ const p='g'+(++uid);
+ const H=layers.reduce((s,l)=>s+HEIGHTS[l],0);
+ let y=Math.max(10,(222-H)/2);
+ const parts=[];
+ layers.forEach(l=>{parts.push(DRAW[l](y,p));y+=HEIGHTS[l];});
+ const defs=lg(p+'b','#f7bf55','#c9761c')+lg(p+'d','#e5a23a','#b8671a')+lg(p+'p','#7a4528','#3a1d0f')+lg(p+'c','#ffd84f','#f0a400')+lg(p+'k','#e8a845','#b8721c')+lg(p+'v','#9a7a45','#5e4222');
+ const shadow=`<ellipse cx="120" cy="${y+10}" rx="100" ry="9" fill="#000" opacity=".35"/>`;
+ return svg(shadow+parts.reverse().join(''),defs);
+}
+
+/* ---------- Outros itens ---------- */
+function fries(){
+ const p='g'+(++uid);
+ const sticks=[[70,-16,70],[88,-10,80],[106,-5,86],[124,0,90],[142,5,86],[160,10,80],[178,16,70],[97,-8,60],[150,8,62]];
+ const f=sticks.map(s=>`<rect x="${s[0]-7}" y="${140-s[2]}" width="14" height="${s[2]}" rx="3" fill="url(#${p}f)" stroke="#d99410" stroke-width="1" transform="rotate(${s[1]} ${s[0]} 140)"/>`).join('');
+ const box=`<path d="M62 130 H178 L168 214 H72 Z" fill="url(#${p}r)"/><path d="M64 160 H176 L173.5 182 H66.5 Z" fill="#ffb81c"/><rect x="56" y="124" width="128" height="10" rx="4" fill="#a82619"/><text x="120" y="177" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-size="17" fill="#1c1410">BRASA BUN</text>`;
+ return svg(`<ellipse cx="120" cy="222" rx="80" ry="8" fill="#000" opacity=".35"/>`+f+box,lg(p+'f','#ffe074','#f0a81c')+lg(p+'r','#e84b3a','#b82c20'));
+}
+function rings(){
+ const p='g'+(++uid);
+ const r=(cx,cy)=>`<ellipse cx="${cx}" cy="${cy}" rx="44" ry="26" fill="none" stroke="url(#${p}o)" stroke-width="18"/><ellipse cx="${cx}" cy="${cy}" rx="53" ry="33" fill="none" stroke="#a8691a" stroke-width="1.5" opacity=".6"/><ellipse cx="${cx}" cy="${cy}" rx="35" ry="19" fill="none" stroke="#a8691a" stroke-width="1.5" opacity=".6"/>`;
+ return svg(`<ellipse cx="120" cy="214" rx="95" ry="9" fill="#000" opacity=".35"/>`+r(100,170)+r(142,150)+r(112,112),lg(p+'o','#f4b94e','#c9801f'));
+}
+function can(){
+ const p='g'+(++uid);
+ const body=`<rect x="80" y="36" width="80" height="164" rx="12" fill="url(#${p}a)"/><ellipse cx="120" cy="38" rx="40" ry="9" fill="#cfd3d8"/><ellipse cx="120" cy="38" rx="31" ry="6" fill="#8d939b"/><rect x="92" y="52" width="9" height="136" rx="4.5" fill="#fff" opacity=".28"/><rect x="80" y="92" width="80" height="62" fill="#fff4e0" opacity=".95"/><text x="120" y="121" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-size="19" fill="#c0261d">BRASA</text><text x="120" y="143" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-size="19" fill="#1c1410">COLA</text><circle cx="140" cy="76" r="3" fill="#fff" opacity=".5"/><circle cx="106" cy="172" r="2.5" fill="#fff" opacity=".5"/><circle cx="147" cy="170" r="3.5" fill="#fff" opacity=".4"/>`;
+ return svg(`<ellipse cx="120" cy="208" rx="62" ry="8" fill="#000" opacity=".35"/>`+body,lg(p+'a','#e5392e','#8f1710'));
+}
+function lemonade(){
+ const p='g'+(++uid);
+ const g=`<path d="M70 50 H170 L160 196 Q159 208 147 208 H93 Q81 208 80 196 Z" fill="#dff1ff" opacity=".16" stroke="#cfe8ff" stroke-width="3"/>
+ <path d="M74 80 H166 L158 194 Q157 202 147 202 H93 Q83 202 82 194 Z" fill="url(#${p}l)"/>
+ <rect x="92" y="96" width="30" height="30" rx="6" fill="#fff" opacity=".3" transform="rotate(-14 107 111)"/>
+ <rect x="124" y="130" width="28" height="28" rx="6" fill="#fff" opacity=".26" transform="rotate(12 138 144)"/>
+ <rect x="94" y="150" width="26" height="26" rx="6" fill="#fff" opacity=".22" transform="rotate(8 107 163)"/>
+ <rect x="112" y="6" width="8" height="120" rx="4" fill="#59c46b" transform="rotate(10 116 66)"/>
+ <path d="M80 60 L82 190" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".35"/>
+ <circle cx="166" cy="56" r="26" fill="#f2d23a"/><circle cx="166" cy="56" r="21" fill="#fff3a0"/>
+ <path d="M166 56 L166 35 M166 56 L185 49 M166 56 L181 71 M166 56 L151 71 M166 56 L147 49" stroke="#f2d23a" stroke-width="2"/>`;
+ return svg(`<ellipse cx="120" cy="214" rx="62" ry="8" fill="#000" opacity=".35"/>`+g,lg(p+'l','#f7f19a','#d3e04a'));
+}
+function shake(c1,c2,cream,drizzle){
+ const p='g'+(++uid);
+ const g=`<rect x="140" y="2" width="9" height="100" rx="4.5" fill="#ff6a1f" transform="rotate(14 144 60)"/>
+ <path d="M70 80 H170 L158 210 Q157 218 149 218 H91 Q83 218 82 210 Z" fill="url(#${p}s)"/>
+ <path d="M73.6 118 H166.4 L162 164 H78 Z" fill="#fff4e0" opacity=".92"/>
+ <text x="120" y="148" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-size="16" fill="${c2}">BRASA</text>
+ <path d="M76 90 L84 208" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".25"/>
+ <rect x="62" y="74" width="116" height="12" rx="6" fill="#e9dcc5"/>
+ <path d="M64 76 Q60 44 120 40 Q180 44 176 76 Z" fill="${cream}"/>
+ <path d="M80 62 Q100 48 120 62 Q140 48 160 62" fill="none" stroke="${drizzle}" stroke-width="5" stroke-linecap="round"/>
+ <circle cx="120" cy="30" r="13" fill="#d62839"/><circle cx="115" cy="25" r="4" fill="#fff" opacity=".5"/>
+ <path d="M120 18 Q123 8 132 6" stroke="#3b6b2a" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+ return svg(`<ellipse cx="120" cy="224" rx="62" ry="7" fill="#000" opacity=".35"/>`+g,lg(p+'s',c1,c2));
+}
+function brownie(){
+ const p='g'+(++uid);
+ const g=`<ellipse cx="120" cy="196" rx="104" ry="20" fill="#efe9df"/><ellipse cx="120" cy="192" rx="84" ry="14" fill="#e0d8ca"/>
+ <rect x="52" y="124" width="136" height="64" rx="9" fill="url(#${p}b)"/>
+ <rect x="52" y="124" width="136" height="16" rx="8" fill="#2c130a"/>
+ <path d="M70 150 l10 14 M110 148 l8 18 M150 152 l10 14" stroke="#2a110a" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+ <circle cx="75" cy="176" r="3.5" fill="#c79a5b"/><circle cx="165" cy="172" r="3.5" fill="#c79a5b"/><circle cx="125" cy="180" r="3" fill="#c79a5b"/>
+ <circle cx="120" cy="108" r="40" fill="url(#${p}i)"/>
+ <ellipse cx="104" cy="92" rx="12" ry="7" fill="#fff" opacity=".35" transform="rotate(-25 104 92)"/>
+ <path d="M84 98 Q120 72 156 98 Q158 114 148 114 Q146 128 139 114 Q132 122 124 110 Q116 126 108 112 Q96 118 92 108 Q84 110 84 98Z" fill="#3a1b0d"/>
+ <circle cx="120" cy="66" r="10" fill="#d62839"/><circle cx="116" cy="62" r="3" fill="#fff" opacity=".5"/>`;
+ return svg(`<ellipse cx="120" cy="222" rx="100" ry="7" fill="#000" opacity=".3"/>`+g,lg(p+'b','#6a3720','#3a1b0d')+`<radialGradient id="${p}i" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#ecd9b3"/></radialGradient>`);
+}
+
+/* ---------- Dados do cardápio ---------- */
+const MENU=[
+ {cat:'burgers',name:'Brasa Clássico',desc:'Blend bovino de 160 g na brasa, queijo prato, alface, tomate e maionese da casa no pão brioche.',price:28.90,badge:'Mais pedido',img:()=>burger(['bunTop','sauce','lettuce','tomato','cheese','patty','bunBottom'])},
+ {cat:'burgers',name:'Duplo Cheddar',desc:'Dois blends de 120 g, cheddar cremoso em dobro, cebola e molho barbecue.',price:36.90,img:()=>burger(['bunTop','onion','cheese','patty','cheese','patty','bunBottom'])},
+ {cat:'burgers',name:'Bacon Smoke',desc:'Blend de 160 g, bacon crocante defumado, cheddar, cebola e molho smoke.',price:34.90,img:()=>burger(['bunTop','sauce','onion','bacon','cheese','patty','bunBottom'])},
+ {cat:'burgers',name:'Crispy Chicken',desc:'Frango empanado crocante, queijo prato, alface americana e maionese de ervas.',price:29.90,img:()=>burger(['bunTop','sauce','lettuce','cheese','chicken','bunBottom'])},
+ {cat:'burgers',name:'Veggie Garden',desc:'Hambúrguer de grão-de-bico e abóbora, queijo, alface, tomate e molho de mostarda e mel.',price:31.90,tag:'Vegetariano',img:()=>burger(['bunTop','sauce','lettuce','tomato','cheese','veg','bunBottom'])},
+ {cat:'burgers',name:'Brasa Monstro',desc:'Três blends de 120 g, bacon, queijo prato e cheddar, tomate e molho especial. Pra quem chegou com muita fome.',price:46.90,badge:'Novo',img:()=>burger(['bunTop','sauce','tomato','cheese','patty','bacon','cheese','patty','cheese','patty','bunBottom'])},
+ {cat:'porcoes',name:'Batata Rústica',desc:'Batatas com casca, alho e alecrim, acompanhadas de maionese defumada.',price:16.90,img:fries},
+ {cat:'porcoes',name:'Onion Rings',desc:'Anéis de cebola empanados, crocantes por fora e macios por dentro.',price:18.90,img:rings},
+ {cat:'bebidas',name:'Brasa Cola 350 ml',desc:'Refrigerante em lata, bem gelado.',price:7.00,img:can},
+ {cat:'bebidas',name:'Limonada da Casa 400 ml',desc:'Limão espremido na hora, gelo e um toque de hortelã.',price:11.90,img:lemonade},
+ {cat:'bebidas',name:'Milkshake de Chocolate 400 ml',desc:'Sorvete de creme, calda de chocolate e chantilly.',price:22.90,img:()=>shake('#8a4f2c','#4a2410','#fff4e0','#4a2410')},
+ {cat:'bebidas',name:'Milkshake de Morango 400 ml',desc:'Sorvete de creme batido com morangos e chantilly.',price:22.90,img:()=>shake('#f6a3bd','#d6537f','#fff4e0','#d6537f')},
+ {cat:'sobremesas',name:'Brownie com Sorvete',desc:'Brownie de chocolate meio amargo, bola de sorvete de creme e calda quente.',price:19.90,img:brownie}
+];
+const CATS=[['burgers','Burgers'],['porcoes','Porções'],['bebidas','Bebidas'],['sobremesas','Sobremesas']];
+const money=n=>'R$ '+n.toFixed(2).replace('.',',');
+
+document.getElementById('menu').innerHTML=CATS.map(c=>{
+ const items=MENU.filter(i=>i.cat===c[0]);
+ return `<section class="cat" data-cat="${c[0]}"><h2 class="display">${c[1]}</h2><div class="grid">`
+ +items.map(i=>`<article class="item"><div class="pic" role="img" aria-label="${i.name}">${i.badge?`<span class="badge">${i.badge}</span>`:''}${i.img()}</div><div class="info"><h3>${i.name}</h3><p>${i.desc}</p><div class="row"><span class="pr">${money(i.price)}</span>${i.tag?`<span class="tag">${i.tag}</span>`:''}</div></div></article>`).join('')
+ +`</div></section>`;
+}).join('');
+
+document.querySelectorAll('#tabs button').forEach(b=>{
+ b.addEventListener('click',()=>{
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  const f=b.dataset.f;
+  document.querySelectorAll('.cat').forEach(s=>{s.hidden=!(f==='all'||s.dataset.cat===f);});
+  window.scrollTo({top:0,behavior:'smooth'});
+ });
+});
+</script>
+</body>
+</html>

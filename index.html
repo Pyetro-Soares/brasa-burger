@@ -1,18 +1,200 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brasa Bun Burger Co. | Hambúrguer na brasa</title>
+<style>
+:root{--ember:#ff6a1f;--mustard:#ffb81c;--cream:#fff4e0;--char:#1c1410;--char2:#2a1d16}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--char);color:var(--cream);line-height:1.55}
+.display{font-family:"Arial Black","Segoe UI Black",Impact,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:rgba(28,20,16,.96);border-bottom:1px solid #3a2a20}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:10px 0;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--cream)}
+.brand svg{width:44px;height:44px}
+.brand span{font-size:20px}
+.brand b{color:var(--ember)}
+.menu{display:flex;align-items:center;gap:22px}
+.menu a:not(.btn){color:var(--cream);text-decoration:none;font-weight:600;font-size:15px}
+.menu a:not(.btn):hover{color:var(--mustard)}
+.btn{display:inline-block;background:var(--ember);color:#fff;padding:12px 24px;border-radius:999px;font-weight:800;text-decoration:none;box-shadow:0 6px 0 #b83f08;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(2px);box-shadow:0 4px 0 #b83f08}
+.btn.alt{background:var(--mustard);color:var(--char);box-shadow:0 6px 0 #b98300}
+.btn.alt:hover{box-shadow:0 4px 0 #b98300}
+.hero{padding:56px 0 40px;background:radial-gradient(circle at 75% 40%,#4a2410 0,transparent 60%)}
+.hero .cols{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.eyebrow{color:var(--mustard);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:13px}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.02;margin:12px 0 18px}
+h1 em{font-style:normal;color:var(--ember)}
+.hero p{font-size:18px;max-width:480px;color:#e6d3b8;margin-bottom:28px}
+.hero-art svg{width:100%;max-width:420px;display:block;margin:0 auto;filter:drop-shadow(0 20px 30px rgba(0,0,0,.5))}
+section{padding:56px 0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
+.sub{color:#cdb99f;margin-bottom:30px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:var(--char2);border:1px solid #3a2a20;border-radius:20px;padding:22px;text-align:center}
+.card svg{width:130px;height:130px}
+.card h3{margin:8px 0 4px;font-size:20px}
+.card p{color:#cdb99f;font-size:14px}
+.price{display:inline-block;margin-top:10px;color:var(--mustard);font-weight:800}
+.band{background:var(--char2);border-top:1px solid #3a2a20;border-bottom:1px solid #3a2a20}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.pillar .n{font-size:42px;color:var(--ember)}
+.pillar h3{margin:4px 0 6px;font-size:20px}
+.pillar p{color:#cdb99f}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.box{background:var(--char2);border:1px solid #3a2a20;border-radius:20px;padding:26px}
+.box h3{color:var(--mustard);margin-bottom:8px}
+.cta{text-align:center;background:radial-gradient(circle at 50% 0,#5a2a10 0,transparent 70%)}
+.cta p{color:#cdb99f;margin:6px 0 24px}
+footer{padding:28px 0;text-align:center;color:#a8937a;font-size:13px;border-top:1px solid #3a2a20}
+@media(max-width:760px){.hero .cols,.visit{grid-template-columns:1fr}.menu a:not(.btn){display:none}.hero-art{order:-1}}
+</style>
 </head>
 <body>
-    <article>
-        <h1>tittulo 1</h1>
-        <p>content001</p>
-    </article>
-    <article>
-        <h1>article002</h1>
-        <p>content002</p>
-    </article>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="logo" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="30" fill="#ff6a1f"/>
+<path d="M32 2 C36 7 38 9 35.5 12 C34.5 10.5 33 10.5 32 9 C31 10.5 29.5 10.5 28.5 12 C26 9 28 7 32 2Z" fill="#fff4e0"/>
+<path d="M12 34 C12 20 22 12 32 12 C42 12 52 20 52 34 Z" fill="#ffb81c"/>
+<ellipse cx="25" cy="22" rx="2.4" ry="1.2" fill="#fff4e0"/>
+<ellipse cx="33" cy="19" rx="2.4" ry="1.2" fill="#fff4e0"/>
+<ellipse cx="41" cy="23" rx="2.4" ry="1.2" fill="#fff4e0"/>
+<ellipse cx="31" cy="28" rx="2.4" ry="1.2" fill="#fff4e0"/>
+<rect x="10" y="37" width="44" height="7" rx="3.5" fill="#3b2314"/>
+<rect x="12" y="47" width="40" height="8" rx="4" fill="#ffb81c"/>
+</symbol>
+
+<symbol id="s-burger" viewBox="0 0 120 120">
+<ellipse cx="60" cy="110" rx="46" ry="5" fill="#000" opacity=".3"/>
+<rect x="16" y="68" width="88" height="18" rx="8" fill="#4a2a17"/>
+<path d="M18 86 H102 V92 Q102 102 92 102 H28 Q18 102 18 92Z" fill="#d98f26"/>
+<path d="M18 66 H102 V70 L94 70 L90 78 L84 70 H66 L61 82 L56 70 H18 Z" fill="#ffc21a"/>
+<path d="M14 62 q9 10 18 0 q9 10 18 0 q9 10 18 0 q9 10 18 0 q9 10 18 0 v-3 H14 Z" fill="#6bbf3a"/>
+<path d="M20 60 C20 32 40 20 60 20 C80 20 100 32 100 60 Z" fill="#e8a030"/>
+<ellipse cx="45" cy="38" rx="4" ry="2" fill="#fff4e0"/>
+<ellipse cx="60" cy="31" rx="4" ry="2" fill="#fff4e0"/>
+<ellipse cx="75" cy="38" rx="4" ry="2" fill="#fff4e0"/>
+<ellipse cx="53" cy="48" rx="4" ry="2" fill="#fff4e0"/>
+<ellipse cx="68" cy="48" rx="4" ry="2" fill="#fff4e0"/>
+</symbol>
+
+<symbol id="s-double" viewBox="0 0 120 120">
+<ellipse cx="60" cy="110" rx="46" ry="5" fill="#000" opacity=".3"/>
+<rect x="16" y="52" width="88" height="14" rx="7" fill="#4a2a17"/>
+<rect x="16" y="66" width="88" height="17" rx="8" fill="#4a2a17"/>
+<path d="M18 82 H102 V90 Q102 100 92 100 H28 Q18 100 18 90Z" fill="#d98f26"/>
+<path d="M18 64 H102 V67 L94 67 L90 75 L84 67 H66 L61 78 L56 67 H18 Z" fill="#ffc21a"/>
+<path d="M14 50 q9 10 18 0 q9 10 18 0 q9 10 18 0 q9 10 18 0 q9 10 18 0 v-3 H14 Z" fill="#6bbf3a"/>
+<path d="M20 48 C20 22 40 12 60 12 C80 12 100 22 100 48 Z" fill="#e8a030"/>
+<ellipse cx="45" cy="28" rx="4" ry="2" fill="#fff4e0"/>
+<ellipse cx="60" cy="22" rx="4" ry="2" fill="#fff4e0"/>
+<ellipse cx="75" cy="28" rx="4" ry="2" fill="#fff4e0"/>
+<ellipse cx="53" cy="38" rx="4" ry="2" fill="#fff4e0"/>
+<ellipse cx="68" cy="38" rx="4" ry="2" fill="#fff4e0"/>
+</symbol>
+
+<symbol id="s-fries" viewBox="0 0 120 120">
+<ellipse cx="60" cy="112" rx="40" ry="5" fill="#000" opacity=".3"/>
+<rect x="31" y="20" width="9" height="46" rx="2" fill="#ffc83d" transform="rotate(-14 36 66)"/>
+<rect x="42" y="12" width="9" height="54" rx="2" fill="#ffd45a" transform="rotate(-7 46 66)"/>
+<rect x="53" y="8" width="9" height="58" rx="2" fill="#ffc83d"/>
+<rect x="64" y="14" width="9" height="52" rx="2" fill="#ffd45a" transform="rotate(7 68 66)"/>
+<rect x="75" y="22" width="9" height="44" rx="2" fill="#ffc83d" transform="rotate(14 80 66)"/>
+<path d="M30 62 H90 L84 108 H36 Z" fill="#d93a2b"/>
+<path d="M32 78 H88 L86.5 90 H33.5 Z" fill="#ffb81c"/>
+</symbol>
+
+<symbol id="s-shake" viewBox="0 0 120 120">
+<ellipse cx="60" cy="112" rx="32" ry="5" fill="#000" opacity=".3"/>
+<rect x="72" y="2" width="6" height="50" rx="3" fill="#ff6a1f" transform="rotate(12 75 27)"/>
+<path d="M36 40 H84 L78 106 Q77.5 110 73 110 H47 Q42.5 110 42 106 Z" fill="#7a4426"/>
+<path d="M38 62 H82 L80.4 80 H39.6 Z" fill="#fff4e0"/>
+<path d="M34 42 Q34 26 60 26 Q86 26 86 42 Z" fill="#fff4e0"/>
+<circle cx="58" cy="20" r="7" fill="#d62839"/>
+<path d="M58 14 Q60 6 66 4" stroke="#3b6b2a" stroke-width="2" fill="none"/>
+</symbol>
+</defs>
+</svg>
+
+<header>
+<div class="wrap bar">
+<a class="brand" href="#topo"><svg aria-hidden="true"><use href="#logo"/></svg><span class="display">Brasa<b>Bun</b></span></a>
+<nav class="menu">
+<a href="#destaques">Destaques</a>
+<a href="#sobre">Nossa brasa</a>
+<a href="#visite">Visite</a>
+<a class="btn" href="cardapio.html">Ver cardápio</a>
+</nav>
+</div>
+</header>
+
+<main id="topo">
+<div class="hero">
+<div class="wrap cols">
+<div>
+<div class="eyebrow">Burger Co. · Feito na brasa</div>
+<h1 class="display">Hambúrguer <em>na brasa</em>, sem enrolação.</h1>
+<p>Blend bovino grelhado na hora, pão brioche macio e molhos que a gente faz em casa. Um burger pra matar a fome e outro pra repetir.</p>
+<a class="btn" href="cardapio.html">Ver cardápio completo</a>
+</div>
+<div class="hero-art"><svg viewBox="0 0 120 120" role="img" aria-label="Hambúrguer duplo"><use href="#s-double"/></svg></div>
+</div>
+</div>
+
+<section id="destaques">
+<div class="wrap">
+<h2 class="display">Os queridinhos da casa</h2>
+<p class="sub">Uma amostra do que sai da nossa chapa todos os dias.</p>
+<div class="cards">
+<div class="card"><svg viewBox="0 0 120 120" role="img" aria-label="Brasa Clássico"><use href="#s-burger"/></svg><h3>Brasa Clássico</h3><p>Blend na brasa, queijo, alface, tomate e maionese da casa.</p><span class="price">a partir de R$ 28,90</span></div>
+<div class="card"><svg viewBox="0 0 120 120" role="img" aria-label="Duplo Cheddar"><use href="#s-double"/></svg><h3>Duplo Cheddar</h3><p>Dois blends, cheddar em dobro e cebola caramelizada.</p><span class="price">R$ 36,90</span></div>
+<div class="card"><svg viewBox="0 0 120 120" role="img" aria-label="Batata Rústica"><use href="#s-fries"/></svg><h3>Batata Rústica</h3><p>Com casca, alho e alecrim, crocante de verdade.</p><span class="price">R$ 16,90</span></div>
+<div class="card"><svg viewBox="0 0 120 120" role="img" aria-label="Milkshake"><use href="#s-shake"/></svg><h3>Milkshake</h3><p>Cremoso, gelado e com chantilly por cima.</p><span class="price">R$ 22,90</span></div>
+</div>
+<p style="text-align:center;margin-top:34px"><a class="btn alt" href="cardapio.html">Ver todos os itens</a></p>
+</div>
+</section>
+
+<section id="sobre" class="band">
+<div class="wrap">
+<h2 class="display">Por que a gente é diferente</h2>
+<p class="sub">Três coisas que não negociamos.</p>
+<div class="pillars">
+<div class="pillar"><div class="n display">01</div><h3>Carne na brasa</h3><p>Blend bovino moído no dia e grelhado na hora do pedido.</p></div>
+<div class="pillar"><div class="n display">02</div><h3>Pão brioche</h3><p>Macio, levemente dourado e tostado na chapa antes de montar.</p></div>
+<div class="pillar"><div class="n display">03</div><h3>Molhos da casa</h3><p>Maionese defumada, barbecue e smoke feitos aqui, em pequenos lotes.</p></div>
+</div>
+</div>
+</section>
+
+<section id="visite">
+<div class="wrap">
+<h2 class="display">Vem pra brasa</h2>
+<p class="sub">Venha comer com a gente.</p>
+<div class="visit">
+<div class="box"><h3>Onde estamos</h3><p>Rua das Brasas, 123 · Centro<br>Cidade Imaginária · UF</p></div>
+<div class="box"><h3>Horários</h3><p>Terça a domingo, das 18h às 23h30<br>Segunda: fechado para acender a brasa</p></div>
+</div>
+</div>
+</section>
+
+<section class="cta">
+<div class="wrap">
+<h2 class="display">Bateu a fome?</h2>
+<p>Veja o cardápio completo, com todos os burgers, porções, bebidas e sobremesas.</p>
+<a class="btn" href="cardapio.html">Abrir o cardápio</a>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">Brasa Bun Burger Co. é uma loja totalmente fictícia, criada para demonstração.</div>
+</footer>
 </body>
 </html>
